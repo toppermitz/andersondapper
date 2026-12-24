@@ -1,4 +1,4 @@
-import { FiChevronDown } from 'react-icons/fi'
+import { FiChevronDown, FiPauseCircle, FiPlayCircle } from 'react-icons/fi'
 import Desk from '@/components/Desk'
 import History from '@/components/History'
 import HobbyCards from '@/components/HobbyCards'
@@ -33,6 +33,11 @@ export default function HomePage() {
             <a className="read-story" href="#historia">
               <FiChevronDown aria-hidden="true" /> Minha história
             </a>
+            <label className="scene-toggle" title="Pausar ou retomar as animações da capa">
+              <input className="sr-only" type="checkbox" role="switch" aria-label="Animações da capa" defaultChecked />
+              <FiPauseCircle aria-hidden="true" />
+              <FiPlayCircle aria-hidden="true" />
+            </label>
             <VideoStore />
           </div>
         </div>

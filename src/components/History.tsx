@@ -12,6 +12,10 @@ export default function History() {
 
   useEffect(() => {
     function followLink() {
+      if (!location.hash) {
+        setActive(0)
+        return
+      }
       const index = chapters.findIndex(({ year }) => location.hash === `#ano-${year}`)
       if (index === -1) return
       setActive(index)

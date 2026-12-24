@@ -24,8 +24,28 @@
 }
 
 .desk > g, .desk > .led { display: none; }
+.scene-toggle { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .scene-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0 1rem 0 auto;
+    cursor: pointer;
+    font-size: 1.3rem;
+    border-radius: 50%;
+  }
+
+  .scene-toggle:hover { color: var(--accent); }
+  .scene-toggle:has(:focus-visible) { outline: 3px solid var(--accent); }
+  .scene-toggle input:checked ~ svg:last-child,
+  .scene-toggle input:not(:checked) + svg { display: none; }
+
+  .hero:has(.scene-toggle input:not(:checked)) :is(.desk, .desk *, .cursor, .read-story svg),
+  body:has(dialog[open]) .desk * { animation-play-state: paused; }
+
   .desk > g, .desk > .led { display: block; }
   html:not(.dark) .desk .night, .dark .desk .flock { display: none; }
 
@@ -66,6 +86,10 @@
       animation-range: exit 0% exit 100%;
     }
   }
+}
+
+@media (max-width: 899px) {
+  .scene-toggle { margin-inline: auto; }
 }
 
 @keyframes steam {

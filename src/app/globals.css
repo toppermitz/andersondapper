@@ -745,6 +745,8 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 @media (max-width: 365px) {
+  .read-story, .disk { font-size: 0.67rem; gap: 0.25rem; }
+  .read-story { letter-spacing: 0.03em; }
   .reading-mode svg { display: none; }
   .reading-mode { font-size: 0.8rem; }
   .site-footer { font-size: 0.73rem; }
