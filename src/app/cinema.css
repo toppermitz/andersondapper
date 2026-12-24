@@ -169,6 +169,15 @@ body:has(dialog[open]) { overflow: hidden; }
   .hero-actions .profile-links svg { font-size: 1.1rem; }
 }
 
+@media (max-width: 540px) and (orientation: portrait) {
+  /* A faixa dos controles nativos deixa a legenda abaixo dos textos da animação. */
+  .cinema video:not(:fullscreen) {
+    height: calc(94vw * 9 / 16 + 4rem);
+    object-fit: contain;
+    object-position: center top;
+  }
+}
+
 @media (max-height: 540px) and (orientation: landscape) {
   .cinema { width: 100vw; border: none; border-radius: 0; }
   .cinema-bar { padding-block: 0; }
