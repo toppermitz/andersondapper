@@ -95,6 +95,28 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 .cinema::backdrop { background: rgb(3 5 17 / 92%); }
+.cinema-screen { position: relative; }
+.cinema-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  pointer-events: none;
+  background: #070a1a;
+  color: #ff9d63;
+  font: 500 0.85rem/1 var(--mono);
+}
+
+.cinema-loading .logo { filter: brightness(0) invert(1); }
+.cinema-loading::after {
+  content: '';
+  width: 9rem;
+  height: 0.5rem;
+  background: repeating-linear-gradient(to right, currentColor 0 0.65rem, transparent 0.65rem 0.9rem);
+}
+
 .cinema video { width: 100%; aspect-ratio: 16 / 9; background: #070a1a; }
 .cinema video:not(:fullscreen)::cue { font-size: clamp(0.9rem, 2.5vw, 1.9rem); }
 .cinema :focus-visible { outline: 2px solid #ff9d63; outline-offset: -3px; }
@@ -200,6 +222,12 @@ body:has(dialog[open]) { overflow: hidden; }
   .watch-episode:hover span { transform: translateY(-3px); }
   .cinema[open] { animation: tune-in 0.38s cubic-bezier(.2,.75,.3,1); }
   .cinema[open]::backdrop { animation: dim 0.25s; }
+  .cinema-loading::after { animation: load-episode 1.2s steps(10) infinite; }
+}
+
+@keyframes load-episode {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
 @keyframes equalize {

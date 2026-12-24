@@ -19,9 +19,21 @@ Os textos e os tempos de início dos oito episódios ficam em `src/lib/copy.ts`.
 Cada ano indica o início de um capítulo. O último começa com a equipe web em
 2023 e chega à migração do sistema em julho de 2026.
 
-O player usa o vídeo `public/media/minha-historia.mp4` e as legendas
-`public/media/minha-historia.vtt`. Ao reeditar o vídeo, confira os tempos em
-segundos no campo `start`, os capítulos do MP4 e a duração exibida na capa.
+O clique em **Assistir à série** ou **Ver episódio** carrega o vídeo em HLS
+e as legendas de `public/media/minha-historia.vtt`. A qualidade se adapta
+entre 360p, 480p e 720p. Cada episódio começa com dois segmentos de 1,5 s
+e os demais têm até dois segundos. O navegador usa HLS nativo ou carrega o
+hls.js sob demanda. O MP4 continua disponível se o streaming falhar ou se
+o visitante desativar o JavaScript.
+
+Para atualizar a série, substitua `public/media/minha-historia.mp4` (720p,
+24 fps, com marcadores de capítulo), ajuste as legendas, os campos `start`
+e a duração na capa. Com FFmpeg, libx264 e ffprobe instalados, execute
+`pnpm media:hls` localmente. O comando substitui a pasta gerada
+`public/media/hls`. Inclua as alterações no commit, inclusive a remoção
+da versão anterior. A Vercel serve os arquivos estáticos e o navegador
+pode reutilizar os trechos já vistos. O build não converte vídeo.
+
 O arquivo `public/media/trilha.mp3` toca só quando o visitante ativa o som.
 O filme já inclui a voz, a trilha e os efeitos.
 

@@ -11,10 +11,12 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "media:hls": "node scripts/gerar-hls.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "hls.js": "1.7.5",
     "next": "16.5.0",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",

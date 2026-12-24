@@ -1,8 +1,13 @@
 'use client'
 
 import { createContext, use, useRef, useState } from 'react'
+import type Hls from 'hls.js'
 import { FiX } from 'react-icons/fi'
 import { chapters } from '@/lib/copy'
+import Logo from './Logo'
+
+const playlist = '/media/hls/master.m3u8'
+const mp4 = '/media/minha-historia.mp4'
 
 const Media = createContext<{
   watch: (index: number) => void
@@ -61,11 +66,13 @@ export function WatchStory({ episode }: { episode?: number }) {
 export default function StoryPlayer({ children }: { children: React.ReactNode }) {
   const modal = useRef<HTMLDialogElement>(null)
   const film = useRef<HTMLVideoElement>(null)
+  const stream = useRef<Hls | null>(null)
+  const startAt = useRef(0)
   const music = useRef<HTMLAudioElement>(null)
   const resumeMusic = useRef(false)
   const [episode, setEpisode] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'failed'>('idle')
 
   function toggleMusic() {
     const audio = music.current!
@@ -73,19 +80,75 @@ export default function StoryPlayer({ children }: { children: React.ReactNode })
     else audio.pause()
   }
 
-  function watch(index: number) {
+  function play(seconds?: number) {
     const video = film.current!
-    const dialog = modal.current!
-    if (!dialog.open) {
-      resumeMusic.current = !music.current!.paused
-      music.current!.pause()
-      dialog.showModal()
-    }
-    setEpisode(index)
-    video.currentTime = chapters[index].start
-    video.play().catch(() => {
-      if (video.error) setFailed(true)
+    // No HLS nativo do Chrome, buscar para trás antes de retomar um vídeo
+    // pausado pode invalidar o buffer e abortar a reprodução.
+    video.play().catch(error => {
+      // Se o navegador exigir um novo toque, mostre os controles nativos.
+      if (error.name === 'NotAllowedError') setStatus('ready')
     })
+    if (seconds !== undefined) video.currentTime = seconds
+  }
+
+  function fallback() {
+    const video = film.current!
+    if (!modal.current?.open) return
+    if (video.src.endsWith(mp4)) {
+      setStatus('failed')
+      return
+    }
+    const seconds = video.currentTime || startAt.current
+    const rate = video.playbackRate
+    stream.current?.destroy()
+    stream.current = null
+    video.src = mp4
+    video.playbackRate = rate
+    play(seconds)
+  }
+
+  async function watch(index: number) {
+    const dialog = modal.current!
+    const video = film.current!
+    startAt.current = chapters[index].start
+    setEpisode(index)
+    if (dialog.open) {
+      if (video.src) play(startAt.current)
+      return
+    }
+
+    resumeMusic.current = !music.current!.paused
+    music.current!.pause()
+    setStatus('loading')
+    dialog.showModal()
+
+    // Ao abrir no meio da série, o HLS nativo do Chrome baixa também a abertura.
+    const native = index === 0 || 'ManagedMediaSource' in window || !window.MediaSource
+    if (native && video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = playlist
+      play(startAt.current)
+      return
+    }
+
+    const Hls = await import('hls.js/light').then(module => module.default).catch(() => null)
+    if (!dialog.open || video.src) return
+    if (!Hls?.isSupported()) return fallback()
+
+    const hls = new Hls({
+      startPosition: startAt.current,
+      startLevel: 0,
+      capLevelToPlayerSize: true,
+      maxMaxBufferLength: 12,
+      backBufferLength: 8,
+      enableWorker: false,
+    })
+    stream.current = hls
+    hls.on(Hls.Events.ERROR, (_, data) => {
+      if (data.fatal) fallback()
+    })
+    hls.loadSource(playlist)
+    hls.attachMedia(video)
+    play()
   }
 
   return (
@@ -104,7 +167,13 @@ export default function StoryPlayer({ children }: { children: React.ReactNode })
         aria-labelledby="player-title"
         className="cinema"
         onClose={() => {
-          film.current!.pause()
+          const video = film.current!
+          video.pause()
+          stream.current?.destroy()
+          stream.current = null
+          video.removeAttribute('src')
+          video.load()
+          setStatus('idle')
           if (resumeMusic.current) toggleMusic()
         }}
       >
@@ -116,23 +185,34 @@ export default function StoryPlayer({ children }: { children: React.ReactNode })
             <FiX aria-hidden="true" />
           </button>
         </div>
-        <video
-          ref={film}
-          playsInline
-          controls
-          preload="none"
-          src="/media/minha-historia.mp4"
-          aria-label="Anderson Dapper, de 1998 até hoje"
-          onTimeUpdate={(event) => {
-            const seconds = event.currentTarget.currentTime
-            setEpisode(chapters.findLastIndex(({ start }) => start <= seconds))
-          }}
-          onError={() => setFailed(true)}
-        >
-          <track kind="captions" src="/media/minha-historia.vtt" srcLang="pt-BR" label="Português (Brasil)" default />
-        </video>
-        {failed && (
-          <p role="alert">O vídeo não carregou. <a href="/media/minha-historia.mp4">Abrir o arquivo MP4</a></p>
+        <div className="cinema-screen">
+          <video
+            ref={film}
+            playsInline
+            controls
+            preload="none"
+            aria-label="Anderson Dapper, de 1998 até hoje"
+            onLoadedData={() => setStatus('ready')}
+            onTimeUpdate={(event) => {
+              if (!event.currentTarget.readyState) return
+              const seconds = event.currentTarget.currentTime
+              setEpisode(chapters.findLastIndex(({ start }) => start <= seconds))
+            }}
+            onError={fallback}
+          >
+            {status !== 'idle' && (
+              <track kind="captions" src="/media/minha-historia.vtt" srcLang="pt-BR" label="Português (Brasil)" default />
+            )}
+          </video>
+          {status === 'loading' && (
+            <div className="cinema-loading" role="status">
+              <Logo />
+              Carregando {chapters[episode].year}…
+            </div>
+          )}
+        </div>
+        {status === 'failed' && (
+          <p role="alert">O vídeo não carregou. <a href={mp4}>Abrir o arquivo MP4</a></p>
         )}
         <nav aria-label="Episódios" className="episodes">
           {chapters.map(({ year, title }, index) => (
