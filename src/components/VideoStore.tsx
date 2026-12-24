@@ -52,13 +52,13 @@ export default function VideoStore() {
             <input id="movie" name="title" required pattern=".*\S.*" maxLength={60} autoComplete="off" />
             <button type="submit">Cadastrar fita</button>
           </form>
+          <p role="status">
+            {movies.length > 0 && `Fita ${movies.length} cadastrada! Essa eu devia pro Anderson de 1998.`}
+          </p>
           {movies.length > 0 && (
-            <>
-              <p role="status">Fita {movies.length} cadastrada! Essa eu devia pro Anderson de 1998.</p>
-              <ol aria-label="Fitas cadastradas" reversed>
-                {movies.map((movie, index) => <li key={movies.length - index}>{movie}</li>)}
-              </ol>
-            </>
+            <ol aria-label="Fitas cadastradas" reversed>
+              {movies.map((movie, index) => <li key={movies.length - index}>{movie}</li>)}
+            </ol>
           )}
         </div>
       </dialog>

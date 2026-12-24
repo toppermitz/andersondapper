@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FiArrowRight, FiBookOpen, FiLayers } from 'react-icons/fi'
 import { chapters } from '@/lib/copy'
 import { WatchStory } from './StoryPlayer'
@@ -8,16 +8,19 @@ import { WatchStory } from './StoryPlayer'
 export default function History() {
   const [active, setActive] = useState(0)
   const [expanded, setExpanded] = useState(false)
+  const timeline = useRef<HTMLElement>(null)
 
   useEffect(() => {
     function followLink() {
       const index = chapters.findIndex(({ year }) => location.hash === `#ano-${year}`)
-      if (index !== -1) setActive(index)
+      if (index === -1) return
+      setActive(index)
+      if (!expanded) timeline.current?.scrollIntoView()
     }
     followLink()
     window.addEventListener('hashchange', followLink)
     return () => window.removeEventListener('hashchange', followLink)
-  }, [])
+  }, [expanded])
 
   const next = chapters[active + 1]
 
@@ -37,11 +40,10 @@ export default function History() {
         </button>
       </div>
 
-      <nav className="timeline" aria-label="Linha do tempo">
+      <nav ref={timeline} className="timeline" aria-label="Linha do tempo">
         {chapters.map(({ year }, index) => (
           <a
             key={year}
-            id={expanded ? undefined : `ano-${year}`}
             href={`#ano-${year}`}
             aria-current={!expanded && index === active ? 'step' : undefined}
           >
@@ -50,12 +52,12 @@ export default function History() {
         ))}
       </nav>
 
-      <div id="chapters" className="chapters" aria-live={expanded ? 'off' : 'polite'}>
+      <div id="chapters" className="chapters" data-expanded={expanded} aria-live={expanded ? 'off' : 'polite'}>
         {chapters.map(({ year, title, art, body }, index) => (
           <article
             key={year}
             className="chapter"
-            id={expanded ? `ano-${year}` : undefined}
+            id={`ano-${year}`}
             data-visible={expanded || index === active}
           >
             <div
