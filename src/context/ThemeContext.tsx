@@ -1,4 +1,5 @@
 'use client'
+import StoryPlayer from '@/components/StoryPlayer'
 import { ThemeProvider } from 'next-themes'
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -9,7 +10,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       enableSystem
       disableTransitionOnChange
     >
-      {children}
+      <StoryPlayer>{children}</StoryPlayer>
     </ThemeProvider>
   )
 }

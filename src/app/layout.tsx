@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [
       {
-        url: '/og-image.png',
+        url: '/img/pixel/compartilhar.png',
         width: 1200,
         height: 630,
         alt: 'Anderson Dapper. Desenvolvedor Full Stack.',
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: ['/og-image.png'],
+    images: ['/img/pixel/compartilhar.png'],
     creator: '@toppermitz',
   },
   alternates: {
@@ -95,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="pt-BR"
+      data-scroll-behavior="smooth"
       className={`${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
@@ -119,7 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href="#conteudo-principal">Voltar ao topo</a>
           </footer>
         </Providers>
-        <SiteAnalytics />
+        {process.env.VERCEL === '1' && <SiteAnalytics />}
       </body>
     </html>
   )

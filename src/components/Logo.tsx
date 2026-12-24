@@ -1,21 +1,15 @@
 import Image from 'next/image'
 
-export default function Logo({
-  className = 'h-9',
-  priority = false,
-}: {
-  className?: string
-  priority?: boolean
-}) {
+export default function Logo() {
   return (
     <Image
       src="/newlogotipo.svg"
       alt=""
-      width={97}
-      height={56}
-      priority={priority}
+      width={78}
+      height={45}
+      loading="eager"
       unoptimized
-      className={`w-auto dark:brightness-0 dark:invert ${className}`}
+      className="logo"
     />
   )
 }

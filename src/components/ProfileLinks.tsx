@@ -1,31 +1,26 @@
 import type { IconType } from 'react-icons'
 import { FaGithub, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6'
 import { FiMail } from 'react-icons/fi'
-import { profileLinks } from '@/lib/site'
+import { email, profileLinks } from '@/lib/site'
 
 const icons: Record<(typeof profileLinks)[number]['label'], IconType> = {
-  X: FaXTwitter,
-  LinkedIn: FaLinkedinIn,
   GitHub: FaGithub,
-  'e-mail': FiMail,
+  LinkedIn: FaLinkedinIn,
+  X: FaXTwitter,
+  'E-mail': FiMail,
 }
 
-export default function ProfileLinks({ className = '' }: { className?: string }) {
+export default function ProfileLinks({ showEmail = false }: { showEmail?: boolean }) {
   return (
-    <ul className={`profile-links ${className}`.trim()}>
-      {profileLinks.map((link) => {
-        const Icon = icons[link.label]
+    <ul className="profile-links">
+      {profileLinks.map(({ href, label }) => {
+        const Icon = icons[label]
+        const text = showEmail && label === 'E-mail' ? email : label
         return (
-          <li key={link.label}>
-            <a
-              href={link.href}
-              className="profile-link"
-              {...(link.href.startsWith('http://') || link.href.startsWith('https://')
-                ? { rel: 'noopener noreferrer' }
-                : {})}
-            >
+          <li key={label}>
+            <a href={href} aria-label={text} title={text}>
               <Icon aria-hidden="true" />
-              {link.label}
+              <span>{text}</span>
             </a>
           </li>
         )

@@ -12,6 +12,7 @@ const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
+  "media-src 'self' blob:",
   "font-src 'self'",
   "connect-src 'self' https://va.vercel-scripts.com",
   "manifest-src 'self'",
@@ -51,6 +52,18 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/media/hls/:path*.m3u8",
+        headers: [{ key: "Content-Type", value: "application/vnd.apple.mpegurl" }],
+      },
+      {
+        source: "/media/hls/:path*.m4s",
+        headers: [{ key: "Content-Type", value: "video/mp4" }],
+      },
+      {
+        source: "/media/hls/:version([a-f0-9]{12})/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
   },

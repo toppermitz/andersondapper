@@ -1,35 +1,37 @@
 'use client'
 
 import { useTheme } from 'next-themes'
-import { useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 import { FiMoon, FiSun } from 'react-icons/fi'
-
-const subscribe = () => () => undefined
-const getClientSnapshot = () => true
-const getServerSnapshot = () => false
 
 export default function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme()
-  const mounted = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot)
 
-  if (!mounted) {
-    return <div aria-hidden="true" className="h-9 w-9" />
+  function switchTheme() {
+    const next = resolvedTheme === 'dark' ? 'light' : 'dark'
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTheme(next)
+      return
+    }
+
+    const scene = new Image()
+    scene.src = `/img/pixel/${next === 'dark' ? 'anoitecer' : 'manha'}.webp`
+    document.startViewTransition(async () => {
+      flushSync(() => setTheme(next))
+      await scene.decode()
+    })
   }
-
-  const isDark = resolvedTheme === 'dark'
 
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      aria-label={isDark ? 'Mudar para modo claro' : 'Mudar para modo escuro'}
-      className="flex h-9 w-9 items-center justify-center rounded-full text-current transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+      className="theme-toggle"
+      onClick={switchTheme}
     >
-      {isDark ? (
-        <FiSun aria-hidden="true" className="h-4 w-4" />
-      ) : (
-        <FiMoon aria-hidden="true" className="h-4 w-4" />
-      )}
+      <FiSun className="light-option" aria-hidden="true" />
+      <span className="sr-only light-option">Mudar para modo claro</span>
+      <FiMoon className="dark-option" aria-hidden="true" />
+      <span className="sr-only dark-option">Mudar para modo escuro</span>
     </button>
   )
 }
