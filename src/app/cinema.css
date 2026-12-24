@@ -1,0 +1,213 @@
+.music-toggle {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-inline: 0.65rem;
+  min-height: 2.8rem;
+  font: 550 0.73rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.music-toggle:hover, .music-toggle[aria-pressed="true"] { color: var(--accent); }
+
+.equalizer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 1.25rem;
+}
+
+.equalizer i { width: 3px; height: 30%; background: currentColor; }
+.equalizer i:nth-child(2) { height: 62%; animation-delay: -0.2s; }
+.equalizer i:nth-child(3) { height: 95%; animation-delay: -0.6s; }
+.equalizer i:nth-child(4) { height: 51%; animation-delay: -0.4s; }
+.equalizer i:nth-child(5) { animation-delay: -0.8s; }
+
+.hero-actions, .watch-story, .watch-episode span {
+  display: flex;
+  align-items: center;
+}
+
+.hero-actions { gap: 1.5rem; margin-top: 2.25rem; }
+.hero-actions .profile-links { margin: 0; gap: 0.35rem; }
+
+.watch-story {
+  gap: 0.75rem;
+  background: var(--orange);
+  color: #130f1b;
+  padding: 0.9rem 1.25rem;
+  min-height: 3.4rem;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  clip-path: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px));
+}
+
+.watch-story:hover { background: #ffa468; }
+.watch-story:focus-visible { outline-color: currentColor; outline-offset: -5px; }
+.watch-story span { font: 500 0.8rem/1 var(--mono); padding-left: 0.25rem; }
+.watch-story:active { translate: 0 2px; }
+
+.chapter-art { position: relative; width: 100%; }
+.watch-episode {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  padding: clamp(1rem, 2vw, 1.75rem);
+}
+
+.watch-episode span {
+  gap: 0.7rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  font-weight: 550;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.45rem;
+  background: #06091bee;
+  color: #fff9ee;
+}
+
+.watch-episode svg { color: #ff9553; width: 0.85rem; }
+.watch-episode:hover { background: #0002; }
+.watch-episode:is(:hover, :focus-visible) span { color: #070a1a; background: #ff995e; }
+.watch-episode:is(:hover, :focus-visible) svg { color: inherit; }
+.watch-episode:focus-visible { outline: 3px solid #ffbc94; outline-offset: -6px; }
+
+body:has(dialog[open]) { overflow: hidden; }
+
+.cinema {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(72rem, 94vw, (100dvh - 9rem) * 16 / 9);
+  min-width: min(94vw, 23rem);
+  max-width: 100%;
+  max-height: 100dvh;
+  background: #0e1225;
+  color: #fff9ee;
+  color-scheme: dark;
+  border: 1px solid #32384a;
+  border-radius: 0.8rem;
+  box-shadow: 0 1rem 5rem #02051880;
+}
+
+.cinema::backdrop { background: rgb(3 5 17 / 92%); }
+.cinema video { width: 100%; aspect-ratio: 16 / 9; background: #070a1a; }
+.cinema video:not(:fullscreen)::cue { font-size: clamp(0.9rem, 2.5vw, 1.9rem); }
+.cinema :focus-visible { outline: 2px solid #ff9d63; outline-offset: -3px; }
+.cinema [role="alert"] { padding: 1rem; }
+.cinema a { color: #ff9d63; text-decoration: underline; }
+
+.cinema-bar, .cinema-bar h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cinema-bar {
+  justify-content: space-between;
+  padding: 0.35rem 0.6rem 0.35rem 1.4rem;
+}
+
+.cinema-bar h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; }
+.cinema-bar span { color: #ff9d63; font: 500 0.8rem/1 var(--mono); letter-spacing: 0.04em; }
+.cinema-bar button { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; font-size: 1.4rem; }
+.cinema-bar button:hover { color: #ff9d63; }
+
+.episodes {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.25rem;
+  padding: 0.65rem;
+}
+
+.episodes button {
+  min-height: 2.8rem;
+  font: 500 0.95rem/1 var(--mono);
+  color: #cacee2;
+  border-radius: 0.3rem;
+}
+
+.episodes button:hover { background: #262d47; }
+.episodes button[aria-current] { background: #ff9054; color: #050916; }
+.episodes button[aria-current]:focus-visible { outline-color: #101427; }
+
+@media (max-width: 1080px) {
+  .hero-actions { gap: 0.85rem; }
+  .hero-actions .profile-links { gap: 0; }
+}
+
+@media (max-width: 899px) {
+  .hero-actions { margin-top: 1.35rem; }
+  .watch-story { min-height: 3rem; padding: 0.8rem 1rem; font-size: 0.95rem; }
+  .music-toggle { gap: 0.5rem; padding-inline: 0.2rem; }
+}
+
+@media (max-width: 810px) and (min-width: 701px) {
+  .music-toggle span:last-child { display: none; }
+}
+
+@media (max-width: 540px) {
+  .hero-actions { gap: 0; justify-content: space-between; }
+  .hero-actions .profile-links a { min-width: clamp(2rem, 10vw, 2.8rem); }
+  .watch-story span { display: none; }
+  .watch-story { padding-inline: 1rem; gap: 0.6rem; }
+  .watch-story svg { width: 0.85rem; }
+  .cinema { border-radius: 0.45rem; }
+  .cinema-bar { padding: 0.25rem 0.3rem 0.25rem 0.9rem; }
+  .cinema-bar h2 { font-size: 0.95rem; gap: 0.7rem; }
+  .cinema-bar span { font-size: 0.7rem; }
+  .episodes { grid-template-columns: repeat(4, 1fr); padding: 0.5rem; }
+  .episodes button { font-size: 0.875rem; }
+}
+
+@media (max-width: 365px) {
+  .watch-story { padding-inline: 0.75rem; font-size: 0.86rem; gap: 0.45rem; }
+  .hero-actions .profile-links svg { font-size: 1.1rem; }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .cinema { width: 100vw; border: none; border-radius: 0; }
+  .cinema-bar { padding-block: 0; }
+  .cinema video { height: calc(100dvh - 5.6rem); }
+  .episodes { grid-template-columns: repeat(8, 1fr); padding: 0; }
+  .episodes button { font-size: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .music-toggle[aria-pressed="true"] i {
+    height: 100%;
+    animation-name: equalize;
+    animation-duration: 1s;
+    animation-timing-function: steps(5);
+    animation-iteration-count: infinite;
+  }
+
+  .watch-story svg, .watch-episode span { transition: transform 0.2s; }
+  .watch-story:hover svg { transform: translateX(3px); }
+  .watch-episode:hover span { transform: translateY(-3px); }
+  .cinema[open] { animation: tune-in 0.38s cubic-bezier(.2,.75,.3,1); }
+  .cinema[open]::backdrop { animation: dim 0.25s; }
+}
+
+@keyframes equalize {
+  0%, 100% { transform: scaleY(0.42); }
+  30% { transform: scaleY(1); }
+  52% { transform: scaleY(0.25); }
+  68% { transform: scaleY(0.75); }
+}
+
+@keyframes tune-in {
+  from { transform: scale(0.15, 0.004); }
+  35% { transform: scale(0.96, 0.012); }
+  75% { transform: scale(1, 1.02); }
+}
+
+@keyframes dim { from { opacity: 0; } }
+
+@media (scripting: none), print {
+  .watch-story, .watch-episode { display: none; }
+}

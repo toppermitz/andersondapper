@@ -1,49 +1,59 @@
-import EraFrame from '@/components/EraFrame'
+import { FiChevronDown } from 'react-icons/fi'
+import Desk from '@/components/Desk'
 import History from '@/components/History'
 import HobbyCards from '@/components/HobbyCards'
 import ProfileLinks from '@/components/ProfileLinks'
-import TechCarousel from '@/components/TechCarousel'
-import { chapters, contactLine, foraBody, foraPhoto, foraTitle, heroPhrase } from '@/lib/copy'
-import { siteDescription } from '@/lib/site'
+import { WatchStory } from '@/components/StoryPlayer'
+import Technologies from '@/components/Technologies'
+import VideoStore from '@/components/VideoStore'
+import { email } from '@/lib/site'
 
 export default function HomePage() {
   return (
     <>
-      <EraFrame
-        src="/img/eras/header.webp"
-        alt="Mãos digitando num notebook, com um monitor ao lado e a mesa clara desfocada em primeiro plano."
-        marker="header"
-        hero
-        photoClassName="era-photo-hero"
-      >
-        <p className="eyebrow">{siteDescription}</p>
-        <h1 id="hero-title">Anderson Dapper</h1>
-        <p className="lede">{heroPhrase}</p>
-        <a className="scroll-hint" href="#historia">
-          <span className="scroll-hint-line" aria-hidden="true" />
-          Rolar
-        </a>
-      </EraFrame>
-
-      <History chapters={chapters} />
-
-      <section id="fora" aria-labelledby="fora-title">
-        <EraFrame src={foraPhoto.src} alt={foraPhoto.alt} marker="fora">
-          <h2 id="fora-title">{foraTitle}</h2>
-          <div className="era-body">
-            <p>{foraBody}</p>
+      <section className="hero" id="inicio" aria-labelledby="hero-title">
+        <Desk />
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow">
+              <svg aria-hidden="true" width="24" height="20" viewBox="0 0 24 20" fill="currentColor">
+                <path d="M1 1h3v3H1zm3 3h3v3H4zm3 3h3v3H7zm-3 3h3v3H4zm-3 3h3v3H1zm10 1h12v3H11z" />
+              </svg>
+              Desenvolvedor Full Stack
+            </p>
+            <h1 id="hero-title">Anderson<br /> Dapper<span className="cursor" aria-hidden="true" /></h1>
+            <p className="intro">Programo desde 1998. Já fiz de tudo um pouco, e <em>quase</em> tudo funcionou.</p>
+            <div className="hero-actions">
+              <WatchStory />
+              <noscript><a href="/media/minha-historia.mp4">Assistir à série</a></noscript>
+              <ProfileLinks />
+            </div>
           </div>
-        </EraFrame>
-        <div className="block">
-          <HobbyCards />
+          <div className="hero-foot">
+            <a className="read-story" href="#historia">
+              <FiChevronDown aria-hidden="true" /> Minha história
+            </a>
+            <VideoStore />
+          </div>
         </div>
       </section>
 
-      <TechCarousel />
+      <History />
+      <Technologies />
 
-      <section id="contato" className="block contact" aria-labelledby="contato-title">
-        <h2 id="contato-title">{contactLine}</h2>
-        <ProfileLinks />
+      <section id="fora" className="wrap section" aria-labelledby="fora-title">
+        <div className="section-heading">
+          <h2 id="fora-title">Fora do trabalho<span>.</span></h2>
+        </div>
+        <HobbyCards />
+      </section>
+
+      <section id="contato" className="contact" aria-labelledby="contato-title">
+        <div className="wrap">
+          <p className="eyebrow">Contato</p>
+          <h2 id="contato-title">Quer trocar uma ideia?<br /><a href={`mailto:${email}`}>Me chama.</a></h2>
+          <ProfileLinks showEmail />
+        </div>
       </section>
     </>
   )
